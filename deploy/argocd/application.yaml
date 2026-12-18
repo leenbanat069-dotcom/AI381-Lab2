@@ -12,8 +12,17 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: churn
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: churn-api
+      namespace: churn
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-    syncOptions: ["CreateNamespace=true"]
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
