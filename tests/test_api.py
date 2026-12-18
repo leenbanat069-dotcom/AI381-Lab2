@@ -65,3 +65,27 @@ def test_missing_field_is_rejected():
     response = client.post("/predict", json=customer)
     assert response.status_code == 422
 
+
+def test_metrics_endpoint_exposes_prometheus_metrics():
+    client.post("/predict", json=VALID_CUSTOMER)
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    body = response.text
+    assert "http_requests_total" in body
+    assert "http_request_duration_seconds" in body
+    assert "churn_prediction_probability" in body
+
+
+def test_predict_accepts_monthly_charges_alias():
+    payload = {
+        "tenure_months": VALID_CUSTOMER["tenure_months"],
+        "monthly_charges": VALID_CUSTOMER["monthly_fee"],
+        "contract": VALID_CUSTOMER["contract"],
+        "internet_service": VALID_CUSTOMER["internet_service"],
+        "support_calls": VALID_CUSTOMER["support_calls"],
+    }
+    res_alias = client.post("/predict", json=payload)
+    res_orig = client.post("/predict", json=VALID_CUSTOMER)
+    assert res_alias.status_code == 200
+    assert res_alias.json() == res_orig.json()
+
