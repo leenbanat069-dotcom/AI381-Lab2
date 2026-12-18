@@ -12,4 +12,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/leenbanat069-dotcom/ai381-lab2
-    newTag: bad-rollback-test
+    newTag: 739828f
