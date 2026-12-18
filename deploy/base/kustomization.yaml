@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/leenbanat069-dotcom/ai381-lab2
-    newTag: 84db4cf6c3ce776399966b9c9bd8e51ac91d6d58
+    newTag: 739828f
